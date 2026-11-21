@@ -1,3 +1,6 @@
+const taskManager = new TaskManager();
+console.log(taskManager.tasks);
+
 function validFormFieldInput(data) {
     if (!data.name || !data.description || !data.date || !data.status) {
         return false; 
@@ -120,15 +123,19 @@ document.addEventListener("DOMContentLoaded", () => {
             // Crear objeto de datos para la función
             const formData = { name, description, date, status };
 
+
             // Validar usando la función requerida
             const isValid = validFormFieldInput(formData);
-
             if (!isValid) {
                 // Mostrar alerta si hay errores
                 alertError.classList.remove("d-none");
             } else {
                 // Ocultar alerta si todo es válido
                 alertError.classList.add("d-none");
+
+                // Registra la tarea
+                taskManager.addTask(name, description, date, status);
+                
                 misionesGuardadas.push(formData);
                 localStorage.setItem("misiones", JSON.stringify(misionesGuardadas));
 
