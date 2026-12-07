@@ -4,203 +4,253 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GOD OF TASKS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-    <header class="text-center py-3">
-        <h1>GOD OF TASKS</h1>
-        <p class="mb-0">Conquista tus misiones diarias</p>
+
+    <!-- ENCABEZADO -->
+    <header class="text-center py-3 border-bottom border-info mb-4">
+        <h1 class="titulo-principal mb-0">GOD OF TASKS</h1>
+        <small class="text-secondary">Conquista tus misiones diarias</small>
     </header>
 
-    <main id="Inicio" class="container-fluid my-4 px-4">
+    <div class="container-fluid px-4 pb-5">
         <div class="row g-4">
 
-            <!-- COLUMNA IZQUIERDA (Sidebar) -->
+            <!-- BARRA LATERAL IZQUIERDA (DASHBOARD) -->
             <aside class="col-md-3">
-                <div class="sidebar-panel p-3 h-100 d-flex flex-column gap-3">
-                    <nav class="nav flex-column gap-2">
-                        <a class="nav-link text-info fw-bold" href="#Inicio">DASHBOARD</a>
-                        <a class="nav-link text-info" href="#Misiones">Misiones</a>
-                        <a class="nav-link text-info" href="#Calendario">Calendario</a>
-                        <a class="nav-link text-info" href="#Logros">Logros</a>
-                    </nav>
+                <div class="panel-card sidebar-panel d-flex flex-column h-100">
+                    <div>
+                        <h6 class="text-info fw-bold mb-3">DASHBOARD</h6>
+                        <nav class="nav flex-column gap-2 mb-4">
+                            <a href="#Misiones" id="navMisiones" class="nav-link text-info fw-bold px-0 active">Misiones</a>
+                            <a href="#Calendario" id="navCalendario" class="nav-link text-info px-0">Calendario</a>
+                            <a href="#Logros" id="navLogros" class="nav-link text-info px-0">Logros</a>
+                        </nav>
 
-                    <hr class="separador-mision my-1">
+                        <button id="btnNuevaMision" class="btn btn-outline-info w-100 fw-bold mb-2" data-bs-toggle="modal" data-bs-target="#modalNuevaMision">
+                            + Nueva Misión
+                        </button>
 
-                    <!-- Botón abre la ventana flotante -->
-                    <button id="btnNuevaMision" class="btn btn-outline-info w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#modalNuevaMision">
-                        + Nueva Misión
-                    </button>
+                        <button id="btnTema" class="btn btn-outline-secondary w-100 fw-bold">
+                            ☀️ Modo Claro
+                        </button>
+                    </div>
 
-                    <!-- REPRODUCTOR SPOTIFY PARA CONCENTRACIÓN -->
-                    <div class="mt-auto">
-                        <label for="selectorPlaylist" class="form-label text-info small fw-bold mb-2">
+                    <!-- MÚSICA DE ENFOQUE -->
+                    <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <label for="selectorMusica" class="form-label text-info small fw-bold mb-2">
                             🎧 Música de Enfoque
                         </label>
-                        <select id="selectorPlaylist" class="form-select form-select-sm input-oscuro mb-2">
-                            <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0" selected>Lofi Beats (Concentración)</option>
+                        <select id="selectorMusica" class="form-select form-select-sm input-oscuro mb-2">
+                            <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0">Lofi Beats (Concentración)</option>
                             <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TtZa6?utm_source=generator&theme=0">Intense Studying (Piano)</option>
-                            <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DXdLEN7aqioXM?utm_source=generator&theme=0">Synthwave / Cyberpunk</option>
+                            <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DX4sWSpwq3LiO?utm_source=generator&theme=0">Peaceful Piano</option>
+                            <option value="https://open.spotify.com/embed/playlist/37i9dQZF1DWZeKCadgRdKQ?utm_source=generator&theme=0">Deep Focus (Ambient)</option>
                         </select>
-
-                        <iframe 
-                            id="spotifyPlayer"
-                            style="border-radius:12px" 
-                            src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0" 
-                            width="100%" 
-                            height="352" 
-                            frameBorder="0" 
-                            allowfullscreen="" 
-                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                            loading="lazy">
-                        </iframe>
+                        <!-- Buscador / Enlace directo de Spotify -->
+                         <div class="input-group input-group-sm mb-2">
+                            <input type="text" id="inputBuscarMusica" class="form-control input-oscuro" placeholder="Buscar en Spotify o pegar link..." style="font-size: 0.78rem;">
+                            <button type="button" id="btnBuscarMusica" class="btn btn-outline-info" title="Buscar o cargar enlace">🔍</button>
+                        </div>
+                        <iframe id="reproductorSpotify" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                     </div>
                 </div>
             </aside>
 
-            <!-- COLUMNA DERECHA (Contenido principal) -->
-            <div class="col-md-9">
+            <!-- COLUMNA PRINCIPAL DERECHA -->
+            <main class="col-md-9">
 
-                <!--DASHBOARD PRINCIPAL -->
-                <div id="vistaDashboard">
-                    <!-- FILA SUPERIOR -->
-                    <div class="row g-3 mb-4">
-                        <div class="col-md-6">
-                            <div class="panel-card p-3 text-center h-100">
-                                <h5 class="text-info mb-1">Racha de disciplina</h5>
-                                <p id="rachaTexto" class="mb-2 fw-bold">🔥 0 días seguidos</p>
+                <!-- FILA SUPERIOR: RACHA/ESTADÍSTICAS Y CONCENTRACIÓN LADO A LADO -->
+                <div class="row g-3 mb-4 align-items-stretch">
+                    
+                    <!-- COLUMNA IZQUIERDA: RACHA + ESTADÍSTICAS Y XP -->
+                    <div class="col-md-7">
+                        <div class="panel-card text-center h-100 d-flex flex-column justify-content-center">
+                            <h5 class="text-info mb-1">Racha de disciplina</h5>
+                            <p class="fw-bold mb-2">🔥 <span id="rachaDias">1 día seguido</span></p>
 
-                                <hr class="separador-mision my-2">
+                            <hr class="border-info opacity-50 my-2">
 
-                                <h6 class="text-info mb-1">Modo Concentración</h6>
-                                <div class="d-flex justify-content-center align-items-center gap-2">
-                                    <span id="pomodoroDisplay" class="fs-5 fw-bold font-monospace">25:00</span>
-                                    <button id="btnPomodoro" class="btn btn-sm btn-outline-info">Iniciar</button>
-                                    <button id="btnResetPomodoro" class="btn btn-sm btn-outline-secondary">Reiniciar</button>
-                                </div>
+                            <h6 class="text-info mb-2">Estadísticas y XP</h6>
+                            <div class="d-flex justify-content-around small mb-2">
+                                <span>Completadas: <strong id="statCompletadas" class="text-success">0</strong></span>
+                                <span>Pendientes: <strong id="statPendientes" class="text-warning">0</strong></span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-bold text-info">Nivel <span id="nivelUsuario">1</span></span>
+                                <span><span id="xpActual">0</span> / <span id="xpSiguiente">100</span> XP</span>
+                            </div>
+                            <div class="progress bg-dark" style="height: 8px;">
+                                <div id="barraProgresoXP" class="progress-bar bg-info" role="progressbar" style="width: 0%;"></div>
                             </div>
                         </div>
-
-                        <div class="col-md-6">
-                            <section id="Estadisticas" class="panel-card p-3 text-center h-100 d-flex flex-column justify-content-center">
-                                <h5 class="text-info mb-1">Estadísticas y XP</h5>
-                                <p id="contadorCompletadas" class="mb-0">Misiones completadas: 0 de 0</p>
-                            </section>
-                        </div>
                     </div>
 
-                    <!-- BLOQUE CENTRAL: Lista de MISIONES DE HOY -->
-                    <section id="Misiones" class="panel-card p-4 mb-4">
-                        <h2 class="h4 text-info mb-3">MISIONES DE HOY</h2>
+<!-- COLUMNA DERECHA: MODO CONCENTRACIÓN -->
+<div class="col-md-5">
+    <div class="panel-card text-center h-100 d-flex flex-column justify-content-center py-3">
+        <h5 class="text-info mb-1">Modo Concentración</h5>
+        
+        <div id="displayPomodoro" class="fs-2 fw-bold text-white my-1">00:25:00</div>
 
-                        <div id="ListaMisiones" class="p-0">
-                            <div id="contenedorMisiones" class="list-group"></div>
-                        </div>
-                    </section>
+        <!-- Botones rápidos + selector de Horas y Minutos -->
+        <div class="d-flex justify-content-center align-items-center gap-1 flex-wrap mb-2">
+            <button type="button" class="btn btn-xs btn-outline-secondary btn-preset-tiempo" data-horas="0" data-mins="25">25m</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary btn-preset-tiempo" data-horas="1" data-mins="0">1h</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary btn-preset-tiempo" data-horas="2" data-mins="0">2h</button>
 
-                    <!-- BLOQUE INFERIOR: PROGRESO DE NIVEL -->
-                    <section id="Progreso" class="panel-card p-4">
-                        <h2 class="h4 text-info mb-2">PROGRESO DE NIVEL</h2>
-                        <p id="nivelTexto" class="mb-2">Nivel 1 - Guerrero Novato (0%)</p>
-                        <progress id="barraProgreso" value="0" max="100" class="w-100"></progress>
-                    </section>
+            <!-- Selector de tono de alarma + botón de prueba -->
+             <div class="d-flex justify-content-center align-items-center gap-1 mb-2">
+                <select id="selectorTonoPomodoro" class="form-select form-select-sm input-oscuro" style="width: 155px; font-size: 0.78rem;" title="Tono al finalizar">
+                <option value="campana">🔔 Campana Zen</option>
+                <option value="victoria">⚔️ Fanfarria Épica</option>
+                <option value="digital">⏰ Alarma Digital</option>
+                <option value="acorde">✨ Acorde Suave</option>
+            </select>
+            <button type="button" id="btnProbarTono" class="btn btn-xs btn-outline-info" title="Escuchar tono">🔊</button>
+        </div>
 
-                    <!-- VISTA 3: LOGROS Y MEDALLAS (Oculta al inicio con d-none) -->
-                    <section id="vistaLogros" class="panel-card p-4 d-none">
-                     <div class="d-flex justify-content-between align-items-center mb-4">
-                     <h2 class="h4 text-info mb-0">🏆 LOGROS Y MEDALLAS</h2>
-                    <span id="contadorLogros" class="badge bg-info text-dark fs-6">0 / 5 Desbloqueados</span>
-    </div>
-
-    <div id="contenedorLogros" class="row g-3"></div>
-</section>                </div>
-
-                <!-- CALENDARIO DE MISIONES (Oculta al inicio con d-none) -->
-                <section id="vistaCalendario" class="panel-card p-4 d-none">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-                        <h2 class="h4 text-info mb-0">📅 CALENDARIO DE MISIONES</h2>
-
-                        <!-- Controles de filtro por fecha -->
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <button id="btnFiltroHoy" class="btn btn-sm btn-outline-info">Hoy</button>
-                            <button id="btnFiltroTodas" class="btn btn-sm btn-info fw-bold">Todas</button>
-                            <input type="date" id="filtroFechaCalendario" class="form-control form-control-sm input-oscuro" style="width: auto;">
-                        </div>
-                    </div>
-
-                    <!-- Misiones agrupadas/ordenadas por fecha -->
-                    <div id="contenedorCalendario"></div>
-                </section>
-
+            <div class="d-flex align-items-center gap-1 ms-1">
+                <input type="number" id="inputHorasPomodoro" class="form-control form-control-sm input-oscuro text-center px-1" value="0" min="0" max="24" title="Horas" style="width: 44px;">
+                <span class="small text-secondary">h</span>
+                <input type="number" id="inputMinutosPomodoro" class="form-control form-control-sm input-oscuro text-center px-1" value="25" min="0" max="59" title="Minutos" style="width: 44px;">
+                <span class="small text-secondary">m</span>
             </div>
         </div>
-    </main>
 
-    <!-- VENTANA FLOTANTE (MODAL) -->
+        <div class="d-flex justify-content-center gap-2">
+            <button id="btnIniciarPomodoro" class="btn btn-sm btn-outline-info fw-bold">▶ Iniciar</button>
+            <button id="btnReiniciarPomodoro" class="btn btn-sm btn-outline-secondary">Reiniciar</button>
+        </div>
+    </div>
+</div>
+
+                <!-- VISTA 1: MISIONES DE HOY -->
+                <section id="vistaMisiones" class="panel-card">
+                    <h2 class="titulo-seccion mb-3">MISIONES DE HOY</h2>
+                    <div id="contenedorMisiones" class="d-flex flex-column gap-3"></div>
+                </section>
+
+                <!-- VISTA 2: CALENDARIO MENSUAL -->
+                <section id="vistaCalendario" class="panel-card d-none">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="titulo-seccion mb-0">CALENDARIO DE MISIONES</h2>
+                        <div class="d-flex align-items-center gap-2">
+                            <button id="btnMesAnterior" class="btn btn-sm btn-outline-info">◀ Anterior</button>
+                            <span id="tituloMesCalendario" class="fw-bold text-info px-2 text-uppercase"></span>
+                            <button id="btnMesSiguiente" class="btn btn-sm btn-outline-info">Siguiente ▶</button>
+                            <button id="btnHoyCalendario" class="btn btn-sm btn-outline-secondary ms-2">Hoy</button>
+                        </div>
+                    </div>
+                    <div id="contenedorCalendario" class="calendario-grid"></div>
+                </section>
+
+                <!-- VISTA 3: LOGROS -->
+                <section id="vistaLogros" class="panel-card d-none">
+                    <h2 class="titulo-seccion mb-3">SALÓN DE LOGROS</h2>
+                    <div id="contenedorLogros" class="row g-3"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: NUEVA MISIÓN -->
     <div class="modal fade" id="modalNuevaMision" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-god-tasks p-3">
-                
-                <div class="modal-header border-0 pb-0 d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title text-info fw-bold">Nueva Misión</h5>
-                    <button type="button" class="btn text-light fs-4 border-0 p-0 lh-1" data-bs-dismiss="modal" aria-label="Cerrar">
-                        &times;
-                    </button>
+            <div class="modal-content modal-oscuro">
+                <div class="modal-header border-info">
+                    <h5 class="modal-title text-info">Crear Nueva Misión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
+                <form id="formNuevaMision">
+                    <div class="modal-body">
+                        <div id="alertaError" class="alert alert-danger d-none" role="alert"></div>
 
-                <div class="modal-body">
-                    <div id="alertError" class="alert alert-danger d-none" role="alert">
-                        Por favor completa todos los campos correctamente.
-                    </div>
-
-                    <form id="taskForm" novalidate>
                         <div class="mb-3">
-                            <input type="text" class="form-control input-titulo-modal" id="newTaskNameInput" placeholder="Título de la misión" required>
+                            <label for="nombreMision" class="form-label">Nombre de la misión</label>
+                            <input type="text" id="nombreMision" class="form-control input-oscuro" placeholder="Ej. Estudiar JavaScript">
                         </div>
 
-                        <div class="row g-2 mb-3">
-                            <div class="col-6">
-                                <label for="newTaskDateInput" class="form-label small text-secondary mb-1">Fecha de entrega</label>
-                                <input type="date" class="form-control input-oscuro" id="newTaskDateInput" required>
+                        <div class="mb-3">
+                            <label for="descripcionMision" class="form-label">Descripción</label>
+                            <textarea id="descripcionMision" class="form-control input-oscuro" rows="2" placeholder="Detalles de la tarea..."></textarea>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-md-6 mb-3">
+                                <label for="fechaMision" class="form-label">Fecha de entrega</label>
+                                <input type="date" id="fechaMision" class="form-control input-oscuro">
                             </div>
-                            <div class="col-6">
-                                <label for="newTaskXpInput" class="form-label small text-secondary mb-1">Recompensa XP</label>
-                                <select class="form-select input-oscuro" id="newTaskXpInput" required>
-                                    <option value="" selected disabled>Puntos XP</option>
+                            <div class="col-md-6 mb-3">
+                                <label for="xpMision" class="form-label">Dificultad / XP</label>
+                                <select id="xpMision" class="form-select input-oscuro">
                                     <option value="25">Fácil (+25 XP)</option>
-                                    <option value="50">Normal (+50 XP)</option>
-                                    <option value="100">Difícil (+100 XP)</option>
+                                    <option value="50">Media (+50 XP)</option>
+                                    <option value="100">Épica (+100 XP)</option>
                                 </select>
                             </div>
                         </div>
-
-                        <div class="mb-3">
-                            <textarea class="form-control input-oscuro" id="newTaskDescriptionInput" rows="3" placeholder="Agregar descripción..." required></textarea>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="newTaskStatusInput" class="form-label small text-secondary mb-1">Estado inicial</label>
-                            <select class="form-select input-oscuro" id="newTaskStatusInput" required>
-                                <option value="Pendiente" selected>Pendiente</option>
-                                <option value="En progreso">En progreso</option>
-                                <option value="Completada">Completada</option>
-                            </select>
-                        </div>
-
-                        <div class="d-flex justify-content-end mt-4">
-                            <button type="submit" class="btn btn-info rounded-pill px-4 fw-bold">Guardar</button>
-                        </div>
-                    </form>
-                </div>
-
+                    </div>
+                    <div class="modal-footer border-info">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info fw-bold">Guardar Misión</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPTS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- MODAL: EDITAR MISIÓN -->
+    <div class="modal fade" id="modalEditarMision" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-oscuro">
+                <div class="modal-header border-info">
+                    <h5 class="modal-title text-info">Editar Misión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="formEditarMision">
+                    <div class="modal-body">
+                        <input type="hidden" id="editIdMision">
+                        <div id="alertaErrorEditar" class="alert alert-danger d-none" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label for="editNombreMision" class="form-label">Nombre de la misión</label>
+                            <input type="text" id="editNombreMision" class="form-control input-oscuro">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editDescripcionMision" class="form-label">Descripción</label>
+                            <textarea id="editDescripcionMision" class="form-control input-oscuro" rows="2"></textarea>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-md-6 mb-3">
+                                <label for="editFechaMision" class="form-label">Fecha de entrega</label>
+                                <input type="date" id="editFechaMision" class="form-control input-oscuro">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editXpMision" class="form-label">Dificultad / XP</label>
+                                <select id="editXpMision" class="form-select input-oscuro">
+                                    <option value="25">Fácil (+25 XP)</option>
+                                    <option value="50">Media (+50 XP)</option>
+                                    <option value="100">Épica (+100 XP)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-info">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info fw-bold">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/taskManager.js"></script>
     <script src="js/index.js"></script>
 </body>
