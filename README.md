@@ -1,54 +1,103 @@
-⚔️ GOD OF TASKS
+# ⚔️ GOD OF TASKS
+### Conquista tus misiones. Sube de nivel. Domina tu día.
 
-Aplicación web de planificación y gestión de tareas gamificada
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-ONLINE-00D9FF?style=for-the-badge&logo=github" />
+  <img src="https://img.shields.io/badge/JAVASCRIPT-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/BOOTSTRAP-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
+</p>
 
-📌 Descripción
+<p align="center">
+  <strong>GOD OF TASKS</strong> es una aplicación web de productividad gamificada que transforma las responsabilidades del día a día en misiones que puedes completar, superar y convertir en experiencia.
+</p>
 
-**GOD OF TASKS** es una propuesta de aplicación web diseñada para ayudar a los usuarios a organizar sus tareas diarias mediante una experiencia inspirada en los videojuegos, combinando una estética cyberpunk con elementos visuales épicos.
+<p align="center">
+  🚀 <a href="https://stevan1310.github.io/Aplicacion_Web_de_Planificacion_de_Tareas/"><strong>JUGAR / PROBAR APLICACIÓN</strong></a>
+</p>
 
-El proyecto busca convertir las actividades cotidianas en misiones, incentivando la productividad a través de objetivos, recompensas y seguimiento del progreso.
+---
 
-## 🎯 Objetivo
+## 🎮 ¿Qué es GOD OF TASKS?
 
-Diseñar una interfaz intuitiva y atractiva que permita planificar actividades, establecer prioridades y visualizar el progreso personal de manera motivadora.
+¿Y si organizar tus actividades se sintiera como avanzar en un videojuego?
 
-## ✨ Características propuestas
+GOD OF TASKS nace con la idea de convertir la planificación tradicional en una experiencia interactiva. En lugar de simplemente crear una lista de pendientes, podrás gestionar misiones, conseguir puntos de experiencia (XP), subir de nivel y visualizar tu progreso.
 
-- 📋 Gestión de misiones y tareas diarias.
-- 🔥 Sistema de prioridades y niveles de dificultad.
-- ⭐ Puntos de experiencia (XP) y progresión de nivel.
-- 🗓️ Seguimiento de rachas diarias.
-- 👹 Desafíos especiales o jefes finales.
-- ⏱️ Temporizador de concentración.
-- 📊 Estadísticas de progreso semanal.
+Su estética cyberpunk y su ambientación inspirada en los videojuegos acompañan una experiencia diseñada para hacer de la productividad algo más dinámico y motivador.
 
-## 🎨 Diseño
+## ⚔️ Características principales
 
-La interfaz combina dos estilos visuales:
+| Sistema | Descripción |
+|---|---|
+| 📋 **Gestión de misiones** | Crea, edita, completa y elimina tareas. |
+| ⭐ **Experiencia (XP)** | Obtén experiencia al completar tus misiones. |
+| 🏆 **Sistema de niveles** | Visualiza tu progreso y avanza conforme acumulas XP. |
+| 🔥 **Rachas y desafíos** | Mantén tu constancia y supera nuevos retos. |
+| 📅 **Calendario** | Organiza y consulta tus misiones según su fecha. |
+| ⏱️ **Modo concentración** | Utiliza un temporizador para mejorar tu enfoque. |
+| 🎵 **Música** | Acompaña tus sesiones con una playlist de Spotify. |
+| 🌗 **Tema visual** | Alterna entre modo oscuro y claro. |
+| 💾 **Almacenamiento local** | Conserva tus misiones y progreso mediante LocalStorage. |
 
-- **Cyberpunk:** fondos oscuros, detalles neón y elementos futuristas.
-- **Inspiración épica:** acentos rojos, símbolos de combate y una estética de misiones.
+## 🛠️ Tecnologías utilizadas
 
-## 🛠️ Tecnologías y herramientas
+Este proyecto fue desarrollado utilizando tecnologías fundamentales del desarrollo web:
 
-- **Figma:** diseño y creación del wireframe.
-- **GitHub:** control de versiones y documentación del proyecto.
+- **HTML5:** estructura y organización del contenido.
+- **CSS3:** estilos, diseño visual y ambientación cyberpunk.
+- **JavaScript ES6+:** lógica, interactividad y gestión de misiones.
+- **Bootstrap 5.3:** componentes y herramientas de diseño responsivo.
+- **LocalStorage:** persistencia de información en el navegador.
+- **Git y GitHub:** control de versiones y gestión del proyecto.
+- **GitHub Pages:** despliegue de la aplicación.
 
-*Las tecnologías de desarrollo se definirán durante la implementación de la aplicación.*
+## 🖥️ Instalación y ejecución
 
-## 🚧 Estado del proyecto
+Si deseas explorar el código o ejecutar el proyecto localmente:
 
-El proyecto se encuentra en fase de desarrollo. Actualmente cuenta con una interfaz web, tarjetas de misiones, un formulario para registrar tareas y validación de campos mediante JavaScript.
+1. Clona el repositorio:
 
-Se continuará trabajando en nuevas funcionalidades para mejorar la experiencia de usuario.
+   ```bash
+   git clone https://github.com/STEVAN1310/Aplicacion_Web_de_Planificacion_de_Tareas.git
+   ```
 
-🚀 Deploy GOD OF TASKS aquí!
+2. Ingresa a la carpeta:
 
-[🔗(https://stevan1310.github.io/Aplicacion_Web_de_Planificacion_de_Tareas/)]
+   ```bash
+   cd Aplicacion_Web_de_Planificacion_de_Tareas
+   ```
 
-## 👨‍💻 Autor
+3. Abre el archivo `index.html` en tu navegador o utiliza la extensión Live Server de VS Code.
 
-Luis Stevan Quijano Perilla
+No necesitas instalar dependencias adicionales para ejecutar la versión actual.
 
+## 🌐 Demo en línea
 
+<p align="center">
+  <a href="https://stevan1310.github.io/Aplicacion_Web_de_Planificacion_de_Tareas/">
+    <img src="https://img.shields.io/badge/ACCEDER%20A%20GOD%20OF%20TASKS-00D9FF?style=for-the-badge&logo=github&logoColor=black" />
+  </a>
+</p>
 
+## 🎯 Objetivo del proyecto
+
+Este proyecto representa una oportunidad para poner en práctica conocimientos de desarrollo frontend, lógica de programación y manipulación del DOM.
+
+También busca explorar cómo los elementos de gamificación pueden aplicarse a herramientas cotidianas para mejorar la motivación, la organización y la constancia.
+
+## 👨‍💻 Desarrollador
+
+**Luis Stevan Quijano Perilla**
+
+Desarrollador Full-Stack Junior en formación.
+
+- GitHub: [@STEVAN1310](https://github.com/STEVAN1310)
+- Proyecto: [GOD OF TASKS](https://github.com/STEVAN1310/Aplicacion_Web_de_Planificacion_de_Tareas)
+
+---
+
+<p align="center">
+  <strong>⚔️ EVERY TASK IS A MISSION. EVERY MISSION MAKES YOU STRONGER. ⚔️</strong>
+  <br />
+  <sub>GOD OF TASKS — Tu progreso, tu aventura.</sub>
+</p>
