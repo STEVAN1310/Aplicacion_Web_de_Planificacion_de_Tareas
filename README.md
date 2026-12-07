@@ -51,26 +51,6 @@ Este proyecto fue desarrollado utilizando tecnologías fundamentales del desarro
 - **Git y GitHub:** control de versiones y gestión del proyecto.
 - **GitHub Pages:** despliegue de la aplicación.
 
-## 🖥️ Instalación y ejecución
-
-Si deseas explorar el código o ejecutar el proyecto localmente:
-
-1. Clona el repositorio:
-
-   ```bash
-   git clone https://github.com/STEVAN1310/Aplicacion_Web_de_Planificacion_de_Tareas.git
-   ```
-
-2. Ingresa a la carpeta:
-
-   ```bash
-   cd Aplicacion_Web_de_Planificacion_de_Tareas
-   ```
-
-3. Abre el archivo `index.html` en tu navegador o utiliza la extensión Live Server de VS Code.
-
-No necesitas instalar dependencias adicionales para ejecutar la versión actual.
-
 ## 🌐 Demo en línea
 
 <p align="center">
