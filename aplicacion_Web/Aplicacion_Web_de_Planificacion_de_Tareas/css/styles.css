@@ -258,3 +258,61 @@ body.light-mode .evento-calendario {
     border-left: 3px solid var(--color-cyan);
     padding-left: 14px !important;
 }
+
+/* MEJORA DE CONTRASTE (MODO OSCURO Y CLARO) */
+/* 1. Modo Oscuro: Placeholders, textos y botones secundarios en blanquito legible */
+.input-oscuro::placeholder,
+textarea.input-oscuro::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 0.85 !important;
+}
+
+.input-oscuro {
+    color: #ffffff !important;
+}
+
+.text-secondary {
+    color: #cbd5e1 !important;
+}
+
+.btn-outline-secondary {
+    color: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e2e8f0 !important;
+    color: #070d19 !important;
+}
+
+/* 2. Modo Claro (light-mode): Textos, placeholders y bordes en negrito/oscuro */
+body.light-mode .input-oscuro,
+body.light-mode textarea.input-oscuro {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #64748b !important;
+}
+
+body.light-mode .input-oscuro::placeholder,
+body.light-mode textarea.input-oscuro::placeholder {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode .text-secondary {
+    color: #334155 !important;
+}
+
+body.light-mode .btn-outline-secondary {
+    color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+body.light-mode .btn-outline-secondary:hover {
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+}
+
+body.light-mode .btn-close-white {
+    filter: none !important;
+}
