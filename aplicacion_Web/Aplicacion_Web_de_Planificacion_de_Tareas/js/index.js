@@ -730,14 +730,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   // --- TEMA CLARO / OSCURO ---
   const btnTema = document.querySelector('#btnTema');
   if (localStorage.getItem('temaGodOfTasks') === 'claro') {
-    document.body.classList.add('tema-claro');
+    document.body.classList.add('light-mode');
     if (btnTema) btnTema.textContent = '🌙 Modo Oscuro';
   }
 
   if (btnTema) {
     btnTema.addEventListener('click', () => {
-      document.body.classList.toggle('tema-claro');
-      const esClaro = document.body.classList.contains('tema-claro');
+      document.body.classList.toggle('light-mode');
+      const esClaro = document.body.classList.contains('light-mode');
       btnTema.textContent = esClaro ? '🌙 Modo Oscuro' : '☀️ Modo Claro';
       localStorage.setItem('temaGodOfTasks', esClaro ? 'claro' : 'oscuro');
     });

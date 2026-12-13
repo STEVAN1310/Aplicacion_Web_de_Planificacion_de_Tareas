@@ -255,6 +255,6 @@ body.light-mode .evento-calendario {
 .sidebar-panel .nav-link:hover,
 .sidebar-panel .nav-link.active {
     background-color: rgba(0, 229, 255, 0.12);
-    border-left: 3px solid var(--color-acento);
+    border-left: 3px solid var(--color-cyan);
     padding-left: 14px !important;
 }
