@@ -57,4 +57,13 @@ public class TaskController {
         taskRepository.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+    
+    @DeleteMapping("/trash")
+    public ResponseEntity<Void> emptyTrash() {
+        List<Task> deletedTasks = taskRepository.findAll().stream()
+                .filter(t -> "Eliminada".equals(t.getStatus()))
+                .toList();
+        taskRepository.deleteAll(deletedTasks);
+        return ResponseEntity.noContent().build();
+    }
 }
